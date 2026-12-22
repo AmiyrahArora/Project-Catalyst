@@ -97,7 +97,7 @@ function isColumnLayout(rows: string[][]) {
   const figures = rows[1];
   if (labels.length < 2 || figures.length > labels.length) return false;
   if (labels.some((cell) => /\d/.test(cell))) return false;
-  // A blank figure cell is allowed; that column is skipped until it gets a figure.
+  // A blank figure cell is allowed; that column shows a dash until it gets a figure.
   return figures.some((cell) => /\d/.test(cell)) && figures.every((cell) => cell === "" || /\d/.test(cell));
 }
 
@@ -106,7 +106,8 @@ function toColumnStats(rows: string[][]): StatItem[] {
   const [labels, figures] = rows;
   return labels.flatMap((label, index) => {
     const figure = figures[index] ?? "";
-    return label && figure ? [{ icon: iconFor(label), figure, label, description: "" }] : [];
+    // A column with a blank figure still shows, with a dash, until its figure is added.
+    return label ? [{ icon: iconFor(label), figure: figure || "—", label, description: "" }] : [];
   });
 }
 

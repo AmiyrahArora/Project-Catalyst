@@ -234,6 +234,18 @@ function Work() {
   </section>
 }
 
+/** Photo for the About section: the same photo as "Our work". */
+function AboutPhoto() {
+  const photoSrc = useImageUrl(content.workPhoto.image)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [photoSrc])
+  return <div className="aspect-[1.55] overflow-hidden rounded-xl border border-navy/25">
+    {photoSrc && !failed
+      ? <img src={photoSrc} alt={content.workPhoto.alt} draggable={false} onError={() => setFailed(true)} className="size-full object-cover" />
+      : <Artwork variant={1} />}
+  </div>
+}
+
 function ActionLink({ url, label, unavailable, dark = false }: { url: string; label: string; unavailable: string; dark?: boolean }) {
   const pill = `inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${dark ? 'bg-navy text-cream' : 'bg-cream text-navy'}`
   return url ? <a href={url} className={`${pill} ${dark ? 'hover:bg-[#365891]' : 'hover:bg-powder'}`}>{label} <Arrow className="size-4" /></a> : (
@@ -318,7 +330,7 @@ export default function App() {
               </div>
               <a href={TEAM_HASH} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-4 text-sm text-cream hover:bg-[#365891]">Meet the team <Arrow direction="diagonal" className="size-4" /></a>
             </div>
-            <div className="aspect-[1.55] overflow-hidden rounded-xl border border-navy/25"><Artwork variant={1} /></div>
+            <AboutPhoto />
           </div>
         </section>
         <Need />

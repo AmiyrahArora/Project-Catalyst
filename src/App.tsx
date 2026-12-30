@@ -217,7 +217,9 @@ function Work() {
               {item.goal && <p className="mt-3"><strong className="font-medium text-cream">Our goal:</strong> {item.goal}</p>}
               {item.details && <><p className="mt-3 font-medium text-cream">{item.detailsTitle}</p><ul className="mt-1 list-disc space-y-1 pl-5">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></>}
               {item.note && <p className="mt-3">{item.note}</p>}
-              {item.link && <a href={item.link.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-4 text-sm font-medium text-navy transition-colors hover:bg-powder">{item.link.label} <Arrow className="size-4" /></a>}
+              {item.cta && <p className="mt-4 font-medium text-cream">{item.cta}</p>}
+              {item.link && <a href={item.link.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-4 text-sm font-medium text-navy transition-colors hover:bg-powder">{item.link.label} <Arrow className="size-4" /></a>}
+              {item.questions && <p className="mt-2"><a href="#contact" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-powder">{item.questions} <Arrow direction="diagonal" className="ml-1 size-3.5" /></a></p>}
             </div>
           </div>)}
         </div>

@@ -195,7 +195,6 @@ export default function TeamPage() {
                   <p className={`${code} text-navy/70`}>[ Team member ]</p>
                   <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">Meet the team.</h3>
                   <p className="mt-3 text-base leading-relaxed text-navy/80">Hover, focus or tap a person in the group photograph to preview a member. Click or tap a person to keep their details visible here.</p>
-                  <p className="mt-4 font-mono text-xs text-navy/60">Some member introductions are placeholders for now.</p>
                 </>}
               </motion.div>
             </div>

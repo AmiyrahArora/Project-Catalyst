@@ -46,10 +46,12 @@ type WorkItem = {
   detailsTitle?: string
   details?: string[]
   note?: string
+  /** Invitation line shown above the link button. */
+  cta?: string
+  /** Label of a link to the contact section, shown under the link button. */
+  questions?: string
   link?: { label: string; url: string }
 }
-
-const placeholderIntroduction = 'Placeholder introduction — final biography will be added here.'
 
 export const content = {
   tagline: 'Small ideas. Meaningful action. Lasting change.',
@@ -63,12 +65,12 @@ export const content = {
   // Photos use the original uploaded filenames.
   team: [
     { id: 'tania', name: 'Tania Gupta', role: 'Founder', founder: true, photo: 'team/tania.jpeg', introduction: "I'm Tania, the one who takes nothing but food seriously." },
-    { id: 'advika', name: 'Advika Jain', role: 'Logistics Head', photo: 'team/advika.jpeg', introduction: placeholderIntroduction },
-    { id: 'kaashvi', name: 'Kaashvi Agarwal', role: 'Logistics Head', photo: 'team/kaashvi.jpeg', introduction: placeholderIntroduction },
-    { id: 'mihira', name: 'Mihira Kaliwal', role: 'Media Head', photo: 'team/mihira.jpeg', introduction: placeholderIntroduction },
+    { id: 'advika', name: 'Advika Jain', role: 'Logistics Head', photo: 'team/advika.jpeg', introduction: "I'm Advika, the one who has a backup plan for the backup plan." },
+    { id: 'kaashvi', name: 'Kaashvi Agarwal', role: 'Logistics Head', photo: 'team/kaashvi.jpeg', introduction: "I'm Kaashvi, the one who became the Logistics Head because organising chaos is her favourite extracurricular activity." },
+    { id: 'mihira', name: 'Mihira Kaliwal', role: 'Media Head', photo: 'team/mihira.jpeg', introduction: "I'm Mihira, a walking collection of unfinished Google Docs." },
     { id: 'amiyrah', name: 'Amiyrah Arora', role: 'Media & Tech Head', photo: 'team/amiyrah.jpeg', introduction: "I'm Amiyrah, the one who has 47 ideas before breakfast, and probably has 37 tabs open at any given time." },
-    { id: 'simran', name: 'Simran Mohan', role: 'Outreach Head', photo: 'team/simran.JPG', introduction: placeholderIntroduction },
-    { id: 'paarkhee', name: 'Paarkhee Kothari', role: 'Photography Head', photo: 'team/paarkhee.JPG', introduction: placeholderIntroduction },
+    { id: 'simran', name: 'Simran Mohan', role: 'Outreach Head', photo: 'team/simran.JPG', introduction: "I'm Simran, the one who thinks that browsing tyrant tutorials for research purposes while eating frozen-themed cereal is \"completely normal\" which is a big mistake because lamb is life." },
+    { id: 'paarkhee', name: 'Paarkhee Kothari', role: 'Photography Head', photo: 'team/paarkhee.JPG', introduction: "I'm Paarkhee, the one who says 'one more picture' and takes twenty." },
     { id: 'dianaa', name: 'Dianaa Mathur', role: 'Photography Head', photo: 'team/dianaa.jpeg', introduction: "I'm Dianaa, the one who believes the perfect picture exists. Unfortunately, it takes 500 attempts to find it." },
   ] as TeamMember[],
   // Portrait slides show that member's own photograph and name.
@@ -160,16 +162,18 @@ export const content = {
     },
     {
       title: 'The Human Rights Book Project',
-      description: 'What if stories could help children understand their rights? Through the Human Rights Book Project, Project Catalyst invites writers of all ages to use their creativity to spread awareness about human rights. We are creating an upcoming book of original short stories inspired by the 30 Articles of the Universal Declaration of Human Rights. Each story introduces Catalina, our superhero, who guides children through situations where their human rights are being neglected and helps them overcome these challenges. The book will also have a Hindi version for the children at the NGOs we work with.',
+      description: 'What if stories could help children understand their rights? Through the Human Rights Book Project, Project Catalyst invites writers of all ages to use their creativity to spread awareness about human rights. We are creating an upcoming book featuring original short stories inspired by the 30 Articles of the Universal Declaration of Human Rights. Each story will introduce Catalina, our superhero, who guides children through situations where their human rights are being neglected and helps them overcome these challenges.',
       detailsTitle: 'How to participate',
       details: [
         'Write an original story based on any one of the 30 human rights.',
         'Include Catalina, our superhero, as a character in your story.',
-        'Keep your story between 100 and 120 words.',
+        'Keep your story between 100–120 words.',
         'Use simple, accessible language suitable for all age groups.',
         'Submit as many stories as you like!',
       ],
-      note: 'Only one story will be selected for each human right. Every selected author will receive recognition for their contribution.',
+      note: 'Only one story will be selected for each human right. Every selected author will receive recognition for their contribution. The book will also have a Hindi version to make the stories more accessible to the children at the NGOs we work with.',
+      cta: 'Ready to become a published author? Be a part of the Human Rights Book Project!',
+      questions: 'For queries, contact us',
       link: { label: 'Submit your story here', url: 'https://forms.gle/JHzSKAhJDuoB9N1c8' },
     },
   ] as WorkItem[],

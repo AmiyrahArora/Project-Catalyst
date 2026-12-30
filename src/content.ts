@@ -67,7 +67,7 @@ export const content = {
     { id: 'tania', name: 'Tania Gupta', role: 'Founder', founder: true, photo: 'team/tania.jpeg', introduction: "I'm Tania, the one who takes nothing but food seriously." },
     { id: 'advika', name: 'Advika Jain', role: 'Logistics Head', photo: 'team/advika.jpeg', introduction: "I'm Advika, the one who has a backup plan for the backup plan." },
     { id: 'kaashvi', name: 'Kaashvi Agarwal', role: 'Logistics Head', photo: 'team/kaashvi.jpeg', introduction: "I'm Kaashvi, the one who became the Logistics Head because organising chaos is her favourite extracurricular activity." },
-    { id: 'mihira', name: 'Mihira Kaliwal', role: 'Media Head', photo: 'team/mihira.jpeg', introduction: "I'm Mihira, a walking collection of unfinished Google Docs." },
+    { id: 'mihira', name: 'Mihira Kasliwal', role: 'Media Head', photo: 'team/mihira.jpeg', introduction: "I'm Mihira, a walking collection of unfinished Google Docs." },
     { id: 'amiyrah', name: 'Amiyrah Arora', role: 'Media & Tech Head', photo: 'team/amiyrah.jpeg', introduction: "I'm Amiyrah, the one who has 47 ideas before breakfast, and probably has 37 tabs open at any given time." },
     { id: 'simran', name: 'Simran Mohan', role: 'Outreach Head', photo: 'team/simran.JPG', introduction: "I'm Simran, the one who thinks that browsing tyrant tutorials for research purposes while eating frozen-themed cereal is \"completely normal\" which is a big mistake because lamb is life." },
     { id: 'paarkhee', name: 'Paarkhee Kothari', role: 'Photography Head', photo: 'team/paarkhee.JPG', introduction: "I'm Paarkhee, the one who says 'one more picture' and takes twenty." },

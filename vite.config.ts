@@ -8,14 +8,30 @@ import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  // Build hosts such as Vercel pass variables as process.env. Inline them for the browser build.
+  const driveEnv = {
+    GOOGLE_DRIVE_API_KEY:
+      process.env.VITE_GOOGLE_DRIVE_API_KEY || process.env.GOOGLE_DRIVE_API_KEY || '',
+    DRIVE_FOLDER_ID: process.env.VITE_DRIVE_FOLDER_ID || process.env.DRIVE_FOLDER_ID || '',
+  }
+  const driveDefines =
+    command === 'build'
+      ? {
+          'import.meta.env.VITE_GOOGLE_DRIVE_API_KEY': JSON.stringify(driveEnv.GOOGLE_DRIVE_API_KEY),
+          'import.meta.env.GOOGLE_DRIVE_API_KEY': JSON.stringify(driveEnv.GOOGLE_DRIVE_API_KEY),
+          'import.meta.env.VITE_DRIVE_FOLDER_ID': JSON.stringify(driveEnv.DRIVE_FOLDER_ID),
+          'import.meta.env.DRIVE_FOLDER_ID': JSON.stringify(driveEnv.DRIVE_FOLDER_ID),
+        }
+      : {}
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
     // Also pass the Drive variables without the VITE_ prefix to browser code.
     envPrefix: ['VITE_', 'GOOGLE_DRIVE_API_KEY', 'DRIVE_FOLDER_ID'],
+    define: driveDefines,
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,

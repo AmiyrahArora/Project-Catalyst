@@ -1,7 +1,8 @@
 // Photos are read from a public Google Drive folder on every page load.
 // Add, replace or remove photos in that folder to update the site. No zip file is needed.
-// Save the folder link or ID as VITE_DRIVE_FOLDER_ID and a Google Drive API key
-// as VITE_GOOGLE_DRIVE_API_KEY (a browser key limited to the Drive API).
+// Save the folder link or ID as VITE_DRIVE_FOLDER_ID (or DRIVE_FOLDER_ID) and a
+// Google Drive API key as VITE_GOOGLE_DRIVE_API_KEY (or GOOGLE_DRIVE_API_KEY).
+// Use a browser key limited to the Drive API.
 import { useEffect, useSyncExternalStore } from "react";
 import { assetUrl, content } from "./content";
 
@@ -15,9 +16,16 @@ function parseFolderId(value: string | undefined) {
 
 // Public folder link. The env value is used only if it looks like a real folder ID.
 const DEFAULT_DRIVE_FOLDER_ID = "1LdY7_4kKAL8ZRxMM7mCzrXz2MSgYOgze";
-const envFolderId = parseFolderId(import.meta.env.VITE_DRIVE_FOLDER_ID as string | undefined);
+const envFolderId = parseFolderId(
+  (import.meta.env.VITE_DRIVE_FOLDER_ID || import.meta.env.DRIVE_FOLDER_ID) as string | undefined,
+);
 const DRIVE_FOLDER_ID = envFolderId.length >= 25 ? envFolderId : DEFAULT_DRIVE_FOLDER_ID;
-const DRIVE_API_KEY = (import.meta.env.VITE_GOOGLE_DRIVE_API_KEY as string | undefined)?.trim() || "";
+const DRIVE_API_KEY =
+  (
+    (import.meta.env.VITE_GOOGLE_DRIVE_API_KEY || import.meta.env.GOOGLE_DRIVE_API_KEY) as
+      | string
+      | undefined
+  )?.trim() || "";
 const DRIVE_API = "https://www.googleapis.com/drive/v3/files";
 
 const IMAGE_EXTENSION = /\.(jpe?g|png|webp|gif|avif)$/i;

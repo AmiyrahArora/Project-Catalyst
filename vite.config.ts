@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
+    // Also pass the Drive variables without the VITE_ prefix to browser code.
+    envPrefix: ['VITE_', 'GOOGLE_DRIVE_API_KEY', 'DRIVE_FOLDER_ID'],
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,

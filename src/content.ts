@@ -144,9 +144,16 @@ export const content = {
     qrImage: '',
   },
   workPhoto: {
-    // Photo shown in the "Our work" section. The Drive folder has `ourwork.jpeg`,
-    // or save a local copy at `public/work/ourwork.jpeg`.
-    image: 'work/ourwork.jpeg',
+    // Logo shown in the "Our work" section. It sits straight on the cream background
+    // with no frame. The Drive folder has `ourwork.png`, or save a local copy at
+    // `public/work/ourwork.png`.
+    image: 'work/ourwork.png',
+    alt: 'Project Catalyst logo.',
+  },
+  aboutPhoto: {
+    // Photo shown in the "About us" section. The Drive folder has `aboutus.jpeg`,
+    // or save a local copy at `public/work/aboutus.jpeg`.
+    image: 'work/aboutus.jpeg',
     alt: 'The Project Catalyst team with children at an awareness session.',
   },
   work: [

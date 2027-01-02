@@ -50,6 +50,7 @@ const reservedKeys = new Set(
     ...content.showcase.slides.map((slide) => (slide.kind === "showcase" ? slide.image : undefined)),
     content.teamPhoto.image,
     content.workPhoto.image,
+    content.aboutPhoto.image,
   ]
     .filter((path): path is string => Boolean(path))
     .map(imageKey),

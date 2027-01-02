@@ -223,25 +223,24 @@ function Work() {
             </div>
           </div>)}
         </div>
-        <motion.div key={active} initial={reduced ? false : { opacity: .55, y: 8 }} animate={{ opacity: 1, y: 0 }} className="relative aspect-[1.6] overflow-hidden rounded-xl border border-powder/45">
+        <motion.div key={active} initial={reduced ? false : { opacity: .55, y: 8 }} animate={{ opacity: 1, y: 0 }} className={photoSrc && !photoFailed ? "relative aspect-[1.6] bg-cream" : "relative aspect-[1.6] overflow-hidden rounded-xl border border-powder/45"}>
           {photoSrc && !photoFailed
-            ? <img src={photoSrc} alt={content.workPhoto.alt} draggable={false} onError={() => setPhotoFailed(true)} className="size-full object-cover" />
-            : <Artwork variant={active * 2 + 1} />}
-          <span aria-hidden="true" className="absolute right-3 bottom-3 rounded-full bg-navy px-3 py-1 font-mono text-xs text-cream">FIG. 0{active + 1}</span>
+            ? <img src={photoSrc} alt={content.workPhoto.alt} draggable={false} onError={() => setPhotoFailed(true)} className="size-full object-contain p-8" />
+            : <><Artwork variant={active * 2 + 1} /><span aria-hidden="true" className="absolute right-3 bottom-3 rounded-full bg-navy px-3 py-1 font-mono text-xs text-cream">FIG. 0{active + 1}</span></>}
         </motion.div>
       </div>
     </div>
   </section>
 }
 
-/** Photo for the About section: the same photo as "Our work". */
+/** Photo for the About section. */
 function AboutPhoto() {
-  const photoSrc = useImageUrl(content.workPhoto.image)
+  const photoSrc = useImageUrl(content.aboutPhoto.image)
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [photoSrc])
   return <div className="aspect-[1.55] overflow-hidden rounded-xl border border-navy/25">
     {photoSrc && !failed
-      ? <img src={photoSrc} alt={content.workPhoto.alt} draggable={false} onError={() => setFailed(true)} className="size-full object-cover" />
+      ? <img src={photoSrc} alt={content.aboutPhoto.alt} draggable={false} onError={() => setFailed(true)} className="size-full object-cover" />
       : <Artwork variant={1} />}
   </div>
 }

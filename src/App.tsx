@@ -282,15 +282,14 @@ function Participation() {
         <div>
           <p className={code}>[ 05 ] / Support our work</p>
           <h2 id="donate-title" className="mt-4 max-w-[15ch] font-editorial text-[clamp(2.6rem,6vw,6.5rem)] leading-[.97] tracking-tight">Help Us Make a Difference</h2>
-          <p className="mt-5 mb-6 max-w-lg text-lg leading-relaxed">{content.donations.introduction}</p>
-          <ActionLink url={content.donations.url} label="Donate" unavailable={content.donations.qrImage && !qrFailed ? 'Scan the QR code to donate.' : 'Donation link not yet available.'} dark />
+          <p className="mt-5 max-w-lg text-lg leading-relaxed">{content.donations.introduction}</p>
         </div>
         <div className="relative isolate grid min-h-56 place-items-center overflow-hidden rounded-xl border border-navy/25 p-5 md:min-h-72">
           <div className="absolute inset-0 -z-10"><Artwork variant={3} /></div>
-          {content.donations.qrImage && !qrFailed ? (
-            <figure className="rounded-lg bg-cool p-4 text-center">
-              <img src={qrSrc} alt="Donation QR code" onError={() => setQrFailed(true)} className="mx-auto size-36 object-contain" />
-              <figcaption className="mt-2 text-sm">Scan to donate</figcaption>
+          {qrSrc && !qrFailed ? (
+            <figure className="text-center">
+              <img src={qrSrc} alt="Donation QR code" onError={() => setQrFailed(true)} className="mx-auto w-52 max-w-full rounded-lg sm:w-56" />
+              <figcaption className="mt-2 text-sm font-medium">Scan to donate</figcaption>
             </figure>
           ) : <p className="rounded-full border border-navy/25 bg-cool px-4 py-2 text-sm">{qrFailed ? 'Donation QR code unavailable' : 'Donation QR code placeholder'}</p>}
         </div>

@@ -138,10 +138,11 @@ export const content = {
     ],
   },
   donations: {
-    url: 'http://m-lp.co/underpri-1180?utm_medium=campaign_page_share&utm_source=copy',
     introduction: 'Your contribution helps Project Catalyst provide learning kits to underprivileged children in Jaipur and conduct interactive educational sessions on human rights and social issues. With each kit costing just ₹120, even a small donation can make a difference.',
-    // Add the QR image to the Drive folder (or public/) and enter its filename here.
-    qrImage: '',
+    // Cropped QR image shown in the Donate section. Local copy: public/work/donation-qr.png.
+    qrImage: 'work/donation-qr.png',
+    // Original upload in the Drive folder. Keep it out of the showcase.
+    sourceImage: 'work/qrcode.jpeg',
   },
   workPhoto: {
     // Logo shown in the "Our work" section. It sits straight on the cream background

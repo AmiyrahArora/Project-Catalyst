@@ -51,6 +51,8 @@ const reservedKeys = new Set(
     content.teamPhoto.image,
     content.workPhoto.image,
     content.aboutPhoto.image,
+    content.donations.qrImage,
+    content.donations.sourceImage,
   ]
     .filter((path): path is string => Boolean(path))
     .map(imageKey),
